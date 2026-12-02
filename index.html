@@ -288,13 +288,26 @@ footer{background:var(--dark);padding:50px 5% 40px;text-align:center;}
   .btn-ghost{width:100%;}
 }
 </style>
+<style>
+.ps-offer-nav-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.ps-offer-call{background:#FF6800;color:#fff;border:0;border-radius:12px;line-height:1.2;min-height:42px;padding:0 12px;white-space:nowrap;font:800 13px/1.2 Montserrat,sans-serif;cursor:pointer}
+#ps-call-choice{border:0;border-radius:22px;padding:0;width:min(420px,calc(100% - 32px));max-height:90dvh;overflow:auto;background:#fff;color:#082d71;box-shadow:0 20px 70px #001b5155}
+#ps-call-choice::backdrop{background:rgba(4,24,63,.68)}
+#ps-call-choice .ps-choice-card{position:relative;padding:38px 22px 24px;display:grid;gap:12px;text-align:center}
+#ps-call-choice h2{font-size:23px;line-height:1.2;margin:0 8px 10px;color:#082d71;font-weight:850}
+#ps-call-choice .ps-choice-close{position:absolute;top:5px;right:9px;min-width:40px;min-height:40px;border:0;background:transparent;color:#082d71;font-size:28px;cursor:pointer}
+#ps-call-choice a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px;border-radius:12px;text-decoration:none;color:#fff!important;font-weight:800;font-size:16px}
+#ps-call-choice .ps-choice-info{background:#FF6800}
+#ps-call-choice .ps-choice-service{background:#0D4DAD}
+@media(max-width:380px){.ps-offer-nav-actions .nav-cta,.ps-offer-nav-actions .ps-offer-call{padding:8px;font-size:11px}}
+</style>
 </head>
 <body>
 
 <nav id="nav">
   <div class="container">
     <a href="https://www.powersolarprr.com" class="logo"><img src="logo.png" alt="Power Solar PR" style="height:48px;width:auto;"></a>
-    <button class="nav-cta" onclick="scroll2('form')">Cotiza Gratis</button>
+    <div class="ps-offer-nav-actions"><button type="button" class="ps-offer-call" data-ps-offer-call aria-haspopup="dialog">Llamar Ahora</button><button class="nav-cta" onclick="scroll2('form')">Cotiza Gratis</button></div>
   </div>
 </nav>
 
@@ -406,6 +419,7 @@ footer{background:var(--dark);padding:50px 5% 40px;text-align:center;}
     <img src="logo.png" alt="Power Solar PR" style="height:60px;width:auto;margin-bottom:16px;">
   </div>
   <div class="foot-links">
+    <button type="button" class="ps-offer-call" data-ps-offer-call aria-haspopup="dialog">Llamar Ahora</button>
     <button class="btn-privacy" onclick="openPrivacy()">📋 Políticas de Privacidad</button>
     <span style="color:rgba(255,255,255,0.15);font-size:11px;">·</span>
     <span style="color:rgba(255,255,255,0.25);font-size:11px;cursor:default;" title="Portal de ventas autorizado, administrado de forma independiente.">Aviso legal</span>
@@ -607,5 +621,14 @@ async function handleForm(e){
 </script>
 <script>window.$zoho=window.$zoho||{};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
 <script id="zsiqscript" src="https://salesiq.zohopublic.com/widget?wc=siq8b5d45e50d162227e7bf158a35a9329a2359befeb209734102e2b5e269eb5b57" defer></script>
+<dialog id="ps-call-choice" aria-labelledby="ps-call-choice-title">
+  <div class="ps-choice-card">
+    <button type="button" class="ps-choice-close" aria-label="Cerrar">×</button>
+    <h2 id="ps-call-choice-title">¿Cómo podemos ayudarte?</h2>
+    <a class="ps-choice-info" data-analytics-label="call_sales_intent" href="tel:7876281344">Más Información y Ofertas</a>
+    <a class="ps-choice-service" data-analytics-label="call_service_intent" href="tel:7873314000">Servicio Técnico</a>
+  </div>
+</dialog>
+<script src="/call-choices.js" defer></script>
 </body>
 </html>
